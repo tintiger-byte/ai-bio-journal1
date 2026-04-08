@@ -1,0 +1,8 @@
+{
+  "name": "AI 생물 관찰일지 (Next.js)",
+  "description": "초등학생을 위한 AI 기반 생물 관찰 학습 플랫폼. 음성 인식, 손글씨 인식, AI 피드백 및 생물 도감 기능을 제공합니다.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

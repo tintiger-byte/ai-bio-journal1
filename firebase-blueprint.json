@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Journal": {
+      "title": "Journal",
+      "description": "A biology observation journal entry",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string" },
+        "className": { "type": "string" },
+        "studentNumber": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "aiFeedback": {
+          "type": "object",
+          "properties": {
+            "praise": { "type": "string" },
+            "advice": { "type": "string" },
+            "speciesName": { "type": "string" }
+          }
+        },
+        "speciesName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentName", "className", "content", "date"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile for teachers",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["teacher"] },
+        "className": { "type": "string" },
+        "badges": { "type": "array", "items": { "type": "string" } },
+        "points": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "/journals/{journalId}": {
+      "schema": "Journal",
+      "description": "Collection of observation journals"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Teacher user profiles"
+    }
+  }
+}
